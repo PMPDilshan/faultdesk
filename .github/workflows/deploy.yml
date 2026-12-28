@@ -1,0 +1,38 @@
+name: Deploy approved model
+# Separate workflow and separate AWS role from training. Also used for rollback.
+on:
+  workflow_dispatch:
+    inputs:
+      model_package_arn:
+        description: Approved model package ARN (use an earlier approved ARN to roll back)
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install boto3==1.45.8
+      - uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy and verify
+        env:
+          MODEL_PACKAGE_ARN: ${{ inputs.model_package_arn }}
+        run: python scripts/deploy_approved.py "$MODEL_PACKAGE_ARN"

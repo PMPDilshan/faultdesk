@@ -1,0 +1,29 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint templates and scripts
+        run: |
+          cfn-lint infra/*.yaml
+          for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Unit, safety and failure tests
+        run: pytest -q
+      - name: Gate test (good model passes, bad model is rejected)
+        run: bash scripts/local-gate-test.sh
+      - name: Container test
+        run: bash scripts/container-test.sh

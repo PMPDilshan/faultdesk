@@ -1,0 +1,55 @@
+name: Train and register
+# Builds images, then runs the SageMaker pipeline. This role cannot deploy an endpoint.
+on:
+  push:
+    branches: [main]
+    paths: ['src/ml/**', 'data/**', 'config/**', 'Dockerfile', 'requirements.txt']
+  workflow_dispatch:
+    inputs:
+      corrupt_labels:
+        description: Failure test. Train on shuffled labels and expect the gate to reject it
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: train
+  cancel-in-progress: false
+jobs:
+  pipeline:
+    if: github.ref == 'refs/heads/main' && vars.AWS_TRAIN_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CORRUPT: ${{ inputs.corrupt_labels }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install boto3==1.45.8
+      - uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_TRAIN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Build and push pinned images
+        id: images
+        run: bash scripts/publish-images.sh "v${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}-${GITHUB_SHA::7}"
+      - name: Run the SageMaker pipeline
+        env:
+          VERSION: ${{ steps.images.outputs.version }}
+          TRAINING_IMAGE: ${{ steps.images.outputs.training }}
+          SERVING_IMAGE: ${{ steps.images.outputs.serving }}
+          # Optional repository variables, for accounts whose quota differs from the defaults.
+          TRAINING_INSTANCE: ${{ vars.TRAINING_INSTANCE }}
+          EVALUATION_INSTANCE: ${{ vars.EVALUATION_INSTANCE }}
+          SERVING_INSTANCE: ${{ vars.SERVING_INSTANCE }}
+        run: |
+          flags=()
+          if [[ "$CORRUPT" == true ]]; then flags+=(--corrupt-labels); fi
+          python scripts/run_pipeline.py "$VERSION" "$TRAINING_IMAGE" "$SERVING_IMAGE" "${flags[@]}"

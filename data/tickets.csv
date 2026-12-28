@@ -1,0 +1,321 @@
+text,label
+I was charged twice for my October subscription.,billing
+My bill shows a data add-on that I never activated.,billing
+The late payment fee was applied even though I paid on time.,billing
+Please send me a copy of last month's invoice.,billing
+I paid by bank transfer but my account still shows an outstanding balance.,billing
+Why did my monthly rental go up without notice?,billing
+I want a refund for the installation charge that was meant to be free.,billing
+My connection was suspended although I settled the full amount yesterday.,billing
+The discount promised by your sales agent is not on the bill.,billing
+Can I change my payment date to the end of the month?,billing
+The tax amount on this invoice looks wrong.,billing
+I downgraded my package but I am still billed at the old rate.,billing
+Your app took the payment but did not issue a receipt.,billing
+I need to split the outstanding amount into two instalments.,billing
+There is an unknown charge of 1500 rupees on my statement.,billing
+I cancelled the TV channel pack in June and it is still on the bill.,billing
+How do I set up automatic payment from my credit card?,billing
+I was billed for a router that I returned to the shop.,billing
+The deposit has not been refunded after I closed the account.,billing
+My invoice was addressed to the previous tenant.,billing
+I would like to move from postpaid to prepaid.,billing
+The online portal says payment overdue but I have the receipt.,billing
+You charged international call rates for a local number.,billing
+Please waive the reconnection fee because the suspension was your mistake.,billing
+I paid extra by accident and want the credit applied to next month.,billing
+The amount in the SMS reminder does not match the amount on the invoice.,billing
+My company needs a VAT invoice with our registration number.,billing
+The free trial ended and I was charged without any warning.,billing
+Two different accounts are being billed to the same address.,billing
+My payment bounced and now I cannot pay again through the website.,billing
+Can you explain the pro-rated amount on my first bill?,billing
+I reloaded my prepaid account but the balance did not change.,billing
+The loyalty rebate was missing from this month's statement.,billing
+I was charged for exceeding my quota when I have an unlimited plan.,billing
+Please correct the name printed on my invoice.,billing
+The shop collected cash but the payment is not on my account.,billing
+I want to dispute the early termination fee.,billing
+What is the cheapest package I can switch to?,billing
+My bill has not arrived for three months.,billing
+Your agent quoted one price and the invoice shows a higher one.,billing
+I would like a refund for the week my account was suspended by mistake.,billing
+The invoice total is higher than the package price.,billing
+My card was charged but the portal still shows unpaid.,billing
+Please cancel my subscription and send the final bill.,billing
+I was billed for two connections but I only have one.,billing
+The promotional price ended earlier than your agent told me.,billing
+Can I get a discount if I pay for the whole year?,billing
+My monthly bill increased by 800 rupees and nobody informed me.,billing
+"I returned the equipment, so please refund my deposit.",billing
+The payment I made at the supermarket has not been credited.,billing
+Why is there an installation fee on my second invoice?,billing
+I need an itemised statement for the last six months.,billing
+My bill was sent to the wrong postal address.,billing
+I want to change my package to the 50 Mbps plan from next month.,billing
+The credit note you promised is not on my account.,billing
+I was charged a penalty for late payment during the holidays.,billing
+Please switch my account to paper invoices.,billing
+There is a charge for a movie I never rented.,billing
+How much do I owe if I close my account today?,billing
+The prepaid voucher code says already used.,billing
+My auto payment failed and I got a late fee.,billing
+You deducted the subscription twice from my bank account.,billing
+The unused data was not carried over to this month's plan.,billing
+I need the receipt for my September payment for my office claim.,billing
+My student discount has disappeared from the invoice.,billing
+The balance shown in the app is different from the bill.,billing
+I am being charged roaming fees although I did not travel.,billing
+Can the outstanding amount be moved to my new account?,billing
+Please explain the service charge line on the statement.,billing
+I paid the reconnection fee but the account is still on hold.,billing
+The renewal price is not what I agreed in the contract.,billing
+I upgraded my plan and was billed for both plans.,billing
+The refund you approved three weeks ago has not reached my bank.,billing
+I want to pay the bill in cash at your nearest branch.,billing
+My invoice shows usage on days when I was abroad.,billing
+Is there a fee for changing the account owner?,billing
+You charged me for a technician visit that never happened.,billing
+My corporate account was invoiced in the wrong currency.,billing
+The due date on my bill is a day before I received it.,billing
+Please stop charging me for the static IP that I cancelled.,billing
+The internet has been down across our whole street since this morning.,line_fault
+Our fibre cable was cut during the road works.,line_fault
+The connection drops every evening between seven and ten.,line_fault
+There is no signal on the line after the thunderstorm.,line_fault
+Speed is only 2 Mbps although I pay for 100.,line_fault
+The telephone line has loud crackling and then disconnects.,line_fault
+A tree fell on the overhead cable near our gate.,line_fault
+Everyone in the apartment block lost service at the same time.,line_fault
+Pages load very slowly and video calls keep freezing.,line_fault
+The LOS light on the fibre box is blinking red.,line_fault
+Packet loss is very high on every website I test.,line_fault
+The cable from the pole to my house is hanging loose.,line_fault
+We have had no broadband for three days in our area.,line_fault
+The service goes off whenever it rains.,line_fault
+Latency jumps to 800 ms during online classes.,line_fault
+The outside junction box is broken and water is getting in.,line_fault
+My upload speed has collapsed since the maintenance work last night.,line_fault
+Is there an outage in Galle? Nothing is loading here.,line_fault
+The link goes up and down every few minutes.,line_fault
+My neighbours and I cannot get online since the power cut.,line_fault
+The technician fixed the line last week and it has failed again.,line_fault
+There is no dial tone on the landline.,line_fault
+Downloads stop halfway and the connection resets.,line_fault
+The fibre wire was chewed by squirrels on the roof.,line_fault
+International sites are unreachable but local sites open fine.,line_fault
+Internet is dead in the entire village after the landslide.,line_fault
+Streaming buffers all the time even at midnight.,line_fault
+The pole outside my house was hit by a lorry and the line is down.,line_fault
+Our office branch lost its leased line at nine this morning.,line_fault
+I get a connection for ten seconds and then it disconnects.,line_fault
+The signal strength reported by your engineer was too low.,line_fault
+Service is intermittent since you upgraded the exchange.,line_fault
+My line is noisy and the broadband speed has halved.,line_fault
+No service since the flooding in our town.,line_fault
+"The connection is slow on every device, even with a cable.",line_fault
+Your network has been unstable all week in Kandy.,line_fault
+The underground cable was damaged by the water board.,line_fault
+Online games lag badly because the ping is unstable.,line_fault
+The broadband stopped working after your planned maintenance window.,line_fault
+Our whole building has had an outage twice today.,line_fault
+Broadband has been unavailable in our lane since last night.,line_fault
+The fibre line to my house was damaged by a crane.,line_fault
+The internet disconnects every time a call comes on the landline.,line_fault
+Ping times are terrible and web pages time out.,line_fault
+The line went dead after strong winds yesterday.,line_fault
+Our entire office floor has no internet connection.,line_fault
+The speed test shows 5 Mbps down on a 200 Mbps connection.,line_fault
+A cable is lying on the road in front of my house.,line_fault
+There is an outage in Matara according to my relatives.,line_fault
+The link has been unstable since the exchange was repaired.,line_fault
+I hear another conversation on my phone line.,line_fault
+The connection is lost for a few minutes several times a day.,line_fault
+The fibre box shows a red light and there is no service.,line_fault
+Video meetings freeze because the connection is so slow.,line_fault
+The telephone cable was stolen from the pole.,line_fault
+Internet stopped working in the whole neighbourhood at noon.,line_fault
+Water entered the street cabinet and all lines are down.,line_fault
+It takes minutes to load a simple page in the evening.,line_fault
+The broadband is down again after yesterday's repair.,line_fault
+Upload is stuck at 0.5 Mbps and backups never finish.,line_fault
+My line has been disconnected since the construction next door started.,line_fault
+"No internet since the storm, and the neighbours have the same problem.",line_fault
+The connection becomes very slow after eight at night.,line_fault
+The leased circuit between our two branches is flapping.,line_fault
+Heavy packet drops are ruining our voice calls.,line_fault
+The drop wire to my roof snapped in the wind.,line_fault
+We lost service when the electricity board replaced the pole.,line_fault
+The landline rings once and then goes silent.,line_fault
+Traffic to overseas servers is extremely slow this week.,line_fault
+The village tower is down and nobody has service.,line_fault
+My fibre connection has high attenuation according to the engineer.,line_fault
+Service in Jaffna has been down for six hours.,line_fault
+Connection speed falls to almost nothing when it rains.,line_fault
+Is there scheduled maintenance today? The network is down.,line_fault
+The internet has been cutting out since Monday.,line_fault
+Your cable was pulled down by a passing truck.,line_fault
+The line drops during every video lesson.,line_fault
+Broadband is completely dead and the outage page shows nothing.,line_fault
+The connection is up but nothing loads in our area.,line_fault
+There is static on the phone line and slow internet too.,line_fault
+The router does not power on at all.,router_hardware
+The Wi-Fi light on the modem never turns green.,router_hardware
+The router keeps restarting by itself every hour.,router_hardware
+The power adapter of the modem is burnt.,router_hardware
+Only one of the LAN ports on the router works.,router_hardware
+The new router you delivered has a cracked case.,router_hardware
+Wi-Fi does not reach the bedroom upstairs.,router_hardware
+I cannot open the router settings page to change the Wi-Fi name.,router_hardware
+The modem gets extremely hot and switches off.,router_hardware
+The antenna on my router snapped off.,router_hardware
+How do I factory reset the modem?,router_hardware
+My phone sees the Wi-Fi but my laptop cannot find it.,router_hardware
+The router firmware update failed and now it is stuck.,router_hardware
+I need a replacement for my faulty modem.,router_hardware
+The WPS button on the box does nothing.,router_hardware
+The 5 GHz network disappeared from my router.,router_hardware
+The set-top box does not turn on after I plugged it in.,router_hardware
+There is a burning smell from the router adapter.,router_hardware
+The Wi-Fi signal is weak unless I stand next to the router.,router_hardware
+My old router does not support the fibre package.,router_hardware
+The technician left the wrong model of modem.,router_hardware
+All the lights on the router are off.,router_hardware
+The router forgets its settings after every power cut.,router_hardware
+I want to buy a Wi-Fi extender that works with your device.,router_hardware
+The Ethernet port on the ONT is loose.,router_hardware
+The modem display shows a hardware error code.,router_hardware
+My printer cannot connect to the new router.,router_hardware
+The remote control for the set-top box is not working.,router_hardware
+The router reboots when more than five devices connect.,router_hardware
+Please help me configure bridge mode on the modem.,router_hardware
+The reset pin is stuck inside the router.,router_hardware
+The device you sent came without a power cable.,router_hardware
+The Wi-Fi network name vanished after I moved the router.,router_hardware
+Lightning damaged my modem and it is dead.,router_hardware
+The router fan makes a loud grinding noise.,router_hardware
+I need instructions to set up the new modem.,router_hardware
+Smart TV will not join the Wi-Fi after the router was swapped.,router_hardware
+The SIM slot in the 4G router is broken.,router_hardware
+The router clock is wrong and parental control does not work.,router_hardware
+My mesh unit will not pair with the main router.,router_hardware
+The modem will not switch on after the power cut.,router_hardware
+My router restarts whenever I use the microwave.,router_hardware
+The Wi-Fi password printed on the router does not work.,router_hardware
+The router box arrived with a broken antenna.,router_hardware
+I need a new power supply for the modem.,router_hardware
+Two of the Ethernet ports have stopped working.,router_hardware
+How can I change the Wi-Fi channel on my router?,router_hardware
+The Wi-Fi range is too short to reach the garden.,router_hardware
+The router is stuck on the boot screen.,router_hardware
+The set-top box freezes and has to be unplugged.,router_hardware
+The modem makes a clicking sound and the lights go off.,router_hardware
+Can you replace this old router with a dual band model?,router_hardware
+The tablet cannot connect to the 2.4 GHz network.,router_hardware
+The power button on the router is jammed.,router_hardware
+My modem overheats if it is on for more than an hour.,router_hardware
+The HDMI output on the set-top box is dead.,router_hardware
+I lost the adapter for the router and need another one.,router_hardware
+The router configuration page shows a blank screen.,router_hardware
+The device warranty has ended and the modem is broken.,router_hardware
+Wi-Fi works near the router but not in the kitchen.,router_hardware
+The mesh extender light stays orange.,router_hardware
+The new modem was delivered without a manual.,router_hardware
+The router will not save the new Wi-Fi name.,router_hardware
+The USB port on the router does not detect my drive.,router_hardware
+The ONT adapter sparks when I plug it in.,router_hardware
+"My laptop only connects to the router with a cable, not by Wi-Fi.",router_hardware
+The router beeps continuously and the display is blank.,router_hardware
+Please send a technician to install the replacement router.,router_hardware
+The 4G router does not recognise the SIM card.,router_hardware
+The modem was dropped and the casing is broken.,router_hardware
+Wireless keeps switching off on the router but the cable port works.,router_hardware
+I pressed reset and now the router has no settings.,router_hardware
+The set-top box remote needs new pairing instructions.,router_hardware
+Port forwarding on my router does not save.,router_hardware
+The router is too old for the new Wi-Fi standard.,router_hardware
+The light for LAN port three never comes on.,router_hardware
+My game console cannot find the Wi-Fi network from the router.,router_hardware
+The wall bracket for the router is missing from the box.,router_hardware
+"The firmware on my modem is outdated, how do I update it?",router_hardware
+The fibre modem plug is loose and falls out.,router_hardware
+Someone changed my account password without my permission.,security
+I got a call asking for my OTP from a person claiming to be your staff.,security
+There are unknown devices connected to my home network.,security
+My customer portal was hacked and the email address was replaced.,security
+I received a phishing message with a fake payment link using your name.,security
+Someone ordered a SIM replacement on my account and it was not me.,security
+My browser is redirected to a strange banking page on every device.,security
+I clicked a link in an email from you and now I think it was a scam.,security
+An attacker is sending spam from our static IP address.,security
+I see logins from another country in my account history.,security
+A man came to my door pretending to be your technician and asked for my ID.,security
+My router admin password was changed by somebody else.,security
+Our office was hit by ransomware through the remote access port.,security
+Your website showed me another customer's personal details.,security
+I shared my password with a caller and now I am worried.,security
+Somebody is using my Wi-Fi without permission and I want to block them.,security
+A stranger knows my address and account number and says he works for you.,security
+My identity was used to open a connection I never applied for.,security
+The DNS settings on my router were altered by malware.,security
+I get verification codes that I did not request.,security
+My email account with you was compromised and is sending junk.,security
+Please lock my account because my phone was stolen.,security
+There is a suspicious login alert that I do not recognise.,security
+We are under a denial of service attack on our web server.,security
+A fake Facebook page in your name is collecting customer card numbers.,security
+Somebody transferred my number to another network without consent.,security
+I think a hacker is watching my security cameras through the router.,security
+The caller threatened to cut my line unless I gave my card PIN.,security
+An unauthorised person was added as a user on my profile.,security
+My ex-employee still has access to our business account.,security
+Antivirus warns that traffic from your modem is malicious.,security
+I found a data leak with your customer list on a forum.,security
+Someone is reading my messages and has access to my portal.,security
+The SMS with a prize link looks like a fraud using your sender name.,security
+I did not authorise the recovery email that was added yesterday.,security
+Unknown person logged in and changed my package.,security
+My webcam turned on by itself after I installed the support tool you emailed.,security
+Please check whether the email asking me to confirm my password is genuine.,security
+My account was taken over and I am locked out.,security
+Suspicious connections to port 22 appear in my firewall every minute.,security
+My password was reset and I did not ask for it.,security
+A caller said he was from your company and wanted my bank PIN.,security
+There is a login to my account from a device I do not own.,security
+I think my home network has been hacked.,security
+I received an email with your logo asking for my card details.,security
+Someone used my account to buy a phone.,security
+The router sends me to fake websites when I open my bank.,security
+My phone number was hijacked through a SIM swap.,security
+Your staff member shared my personal information with a stranger.,security
+Our mail server was blacklisted because an intruder is sending spam.,security
+I got an SMS with a link to verify my account and it looks like fraud.,security
+Somebody logged into the customer portal as me last night.,security
+There is malware on my computer after I opened your attachment.,security
+Please disable remote access because a hacker got into our network.,security
+Unknown phones keep appearing on my Wi-Fi and I did not allow them.,security
+I gave my OTP to a scammer by mistake.,security
+My account details were posted online.,security
+Someone is impersonating your support team on WhatsApp.,security
+A former tenant can still log in to my account.,security
+My profile now has a phone number that I do not recognise.,security
+We detected a brute force attack on our router login.,security
+I want to report a phishing site that copies your login page.,security
+My documents were used to register a SIM card without my knowledge.,security
+All our files were encrypted and the attacker wants money.,security
+The caller knew my account number and asked for the verification code.,security
+Is this message about suspending my account real or a scam?,security
+Someone broke into my email and changed the recovery number.,security
+A suspicious program was installed by the person who called about my internet.,security
+Unauthorised changes were made to our firewall rules.,security
+My child was contacted by a stranger through our hacked camera.,security
+My two-factor codes are being sent to someone else's phone.,security
+I noticed strange outgoing traffic to a foreign server.,security
+The person at the door had a fake badge from your company.,security
+My login was used from three cities on the same day.,security
+"Please block access to my account, my laptop was stolen.",security
+I found another customer's bill and ID copy in my portal.,security
+A pop-up claiming to be from you says my device is infected.,security
+Someone cloned my SIM and is receiving my calls.,security
+I suspect that my Wi-Fi password was leaked to the neighbours.,security
+An intruder deleted users from our business portal.,security

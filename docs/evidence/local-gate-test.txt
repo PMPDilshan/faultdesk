@@ -1,0 +1,86 @@
+
+=== Candidate good-local (corrupted labels: false) ===
+trained version=good-local on 240 tickets
+{
+  "modelVersion": "good-local",
+  "testCount": 80,
+  "metrics": {
+    "accuracy": {
+      "value": 0.95
+    },
+    "macro_f1": {
+      "value": 0.9504899883877852
+    },
+    "security_recall": {
+      "value": 1.0
+    }
+  },
+  "perClass": {
+    "billing": {
+      "precision": 0.95,
+      "recall": 0.95,
+      "support": 20.0
+    },
+    "line_fault": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "support": 20.0
+    },
+    "router_hardware": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "support": 20.0
+    },
+    "security": {
+      "precision": 0.8695652173913043,
+      "recall": 1.0,
+      "support": 20.0
+    }
+  }
+}
+GATE PASSED good-local: eligible for registration as PendingManualApproval
+
+=== Candidate bad-local (corrupted labels: true) ===
+WARNING: training on shuffled labels (failure test)
+trained version=bad-local on 240 tickets
+{
+  "modelVersion": "bad-local",
+  "testCount": 80,
+  "metrics": {
+    "accuracy": {
+      "value": 0.2875
+    },
+    "macro_f1": {
+      "value": 0.28632149591451916
+    },
+    "security_recall": {
+      "value": 0.35
+    }
+  },
+  "perClass": {
+    "billing": {
+      "precision": 0.2608695652173913,
+      "recall": 0.3,
+      "support": 20.0
+    },
+    "line_fault": {
+      "precision": 0.3,
+      "recall": 0.3,
+      "support": 20.0
+    },
+    "router_hardware": {
+      "precision": 0.23529411764705882,
+      "recall": 0.2,
+      "support": 20.0
+    },
+    "security": {
+      "precision": 0.35,
+      "recall": 0.35,
+      "support": 20.0
+    }
+  }
+}
+GATE REJECTED bad-local: macro_f1=0.286 is below 0.70; security_recall=0.350 is below 0.80
+Model is NOT registered.
+
+TEST PASSED: good model accepted, bad model rejected before registration

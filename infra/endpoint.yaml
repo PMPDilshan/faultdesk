@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Real-time endpoint for one approved model package (applied only by the deploy workflow)
+Parameters:
+  Project:
+    Type: String
+  ModelPackageArn:
+    Type: String
+    Description: Registry version that is running. Kept so a rollback target is always known.
+  ImageUri:
+    Type: String
+    AllowedPattern: '.+@sha256:[a-f0-9]{64}'
+  ModelDataUrl:
+    Type: String
+  ServingRoleArn:
+    Type: String
+  InstanceType:
+    Type: String
+Resources:
+  EndpointLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/sagemaker/Endpoints/${AWS::StackName}'
+      RetentionInDays: 7
+  Model:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Ref ServingRoleArn
+      EnableNetworkIsolation: true
+      PrimaryContainer:
+        Image: !Ref ImageUri
+        ModelDataUrl: !Ref ModelDataUrl
+      Tags:
+        - Key: Project
+          Value: !Ref Project
+  EndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      ProductionVariants:
+        - VariantName: AllTraffic
+          InitialInstanceCount: 1
+          InitialVariantWeight: 1
+          InstanceType: !Ref InstanceType
+          ModelName: !GetAtt Model.ModelName
+      Tags:
+        - Key: Project
+          Value: !Ref Project
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    DependsOn: EndpointLogs
+    Properties:
+      EndpointName: !Ref AWS::StackName
+      EndpointConfigName: !GetAtt EndpointConfig.EndpointConfigName
+Outputs:
+  EndpointName:
+    Value: !GetAtt Endpoint.EndpointName
+  ModelPackageArn:
+    Value: !Ref ModelPackageArn
