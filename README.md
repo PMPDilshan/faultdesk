@@ -30,14 +30,15 @@ bash scripts/container-test.sh     # optional, needs Docker
 
 ## Deploy
 
-Use one Region throughout (developed for `us-east-1`) and an account where you may create IAM roles.
+Use one Region throughout (developed in `ap-south-1`, Mumbai) and an account where you may create IAM roles.
 The endpoint is billed for every hour it exists, so finish with [Clean up](#clean-up).
 
-**1. Check access.** In the Bedrock console, open Claude Haiku 4.5 in the playground and send one
-message. New accounts may have to submit a use-case form first. In Service Quotas, SageMaker, check
-that these are at least 1: `ml.t3.large for training job usage`, `ml.t3.medium for processing job
-usage` and `ml.t2.medium for endpoint usage`. If one is 0, request an increase, or set the repository
-variable `TRAINING_INSTANCE`, `EVALUATION_INSTANCE` or `SERVING_INSTANCE` to a type you do have.
+**1. Check access.** In Service Quotas, SageMaker, check that these are at least 1: `ml.t3.medium for
+processing job usage` (training and evaluation) and `ml.t2.medium for endpoint usage`. To use another
+type, set the repository variable `TRAINING_INSTANCE`, `EVALUATION_INSTANCE` or `SERVING_INSTANCE`.
+Training runs as a SageMaker Processing job because new accounts have no quota for CPU training jobs.
+The default Bedrock model, Amazon Nova Lite, uses the `apac.` inference profile, so choose a matching
+profile if you deploy outside Asia Pacific.
 
 **2. Push this repository to GitHub** with `main` as the default branch.
 
@@ -45,7 +46,7 @@ variable `TRAINING_INSTANCE`, `EVALUATION_INSTANCE` or `SERVING_INSTANCE` to a t
 
 ```bash
 git clone https://github.com/OWNER/REPO && cd REPO
-export AWS_REGION=us-east-1
+export AWS_REGION=ap-south-1
 bash scripts/setup.sh OWNER/REPO
 ```
 
@@ -118,7 +119,7 @@ This project starts from two MIT-licensed workshop repositories by Ravindu Ferna
 |---|---|
 | `src/ml/serve.py`, `requirements.txt` | Reused, names changed |
 | `Dockerfile`, `infra/endpoint.yaml`, most roles in `infra/platform.yaml` | Adapted |
-| `scripts/pipeline_definition.py`, `src/ml/evaluate.py`, `src/ml/train.py`, `src/ml/dataset.py` | Adapted: new data and features, two-metric gate, shared criteria file, failure switch |
+| `scripts/pipeline_definition.py`, `src/ml/evaluate.py`, `src/ml/train.py`, `src/ml/dataset.py` | Adapted: new data and features, training as a Processing job, two-metric gate, shared criteria file, failure switch |
 | `scripts/publish-images.sh` | Image build settings adapted |
 | `data/tickets.csv`, `config/`, `scripts/gate.py`, `scripts/local-gate-test.sh` | New |
 | `train.yml` and its own AWS role, `run_pipeline.py`, `deploy_approved.py` | New |

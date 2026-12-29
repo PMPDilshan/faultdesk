@@ -66,7 +66,7 @@ def main():
     definition = build(bucket=bucket, data_uri=f"s3://{bucket}/{key}", training_image=args.training_image,
                        serving_image=args.serving_image, job_role=platform["TrainingRoleArn"],
                        group=f"{PROJECT}-models", version=args.version,
-                       training_type=os.environ.get("TRAINING_INSTANCE") or "ml.t3.large",
+                       training_type=os.environ.get("TRAINING_INSTANCE") or "ml.t3.medium",
                        evaluation_type=os.environ.get("EVALUATION_INSTANCE") or "ml.t3.medium",
                        serving_type=os.environ.get("SERVING_INSTANCE") or "ml.t2.medium")
     upsert(sagemaker, name, platform["PipelineRoleArn"], definition)

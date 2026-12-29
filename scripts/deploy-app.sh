@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 project="${PROJECT:-faultdesk}"; export AWS_PAGER=""
-model="${1:-global.anthropic.claude-haiku-4-5-20251001-v1:0}"
+model="${1:-apac.amazon.nova-lite-v1:0}"
 bucket="$(aws cloudformation describe-stacks --stack-name "$project-platform" \
   --query "Stacks[0].Outputs[?OutputKey=='ArtifactBucket'].OutputValue | [0]" --output text)"
 packaged="$(mktemp)"; trap 'rm -f "$packaged"' EXIT

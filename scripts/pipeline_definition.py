@@ -1,6 +1,6 @@
 """Build the SageMaker Pipelines graph: Train -> Evaluate -> quality gate -> Register or Fail.
 
-The graph layout is adapted from the workshop. Changes here: thresholds come from
+The graph layout is adapted from the workshop. Changes here: training runs as a Processing job, thresholds come from
 config/release-criteria.json, the gate checks two metrics, and a CorruptLabels parameter
 lets the rejection path run in the cloud.
 """
@@ -12,31 +12,42 @@ CRITERIA = Path(__file__).resolve().parents[1] / "config/release-criteria.json"
 
 
 def build(*, bucket, data_uri, training_image, serving_image, job_role, group, version,
-          training_type="ml.t3.large", evaluation_type="ml.t3.medium", serving_type="ml.t2.medium"):
+          training_type="ml.t3.medium", evaluation_type="ml.t3.medium", serving_type="ml.t2.medium"):
     criteria = json.loads(CRITERIA.read_text())
-    model_uri = {"Get": "Steps.TrainModel.ModelArtifacts.S3ModelArtifacts"}
     report_parts = [f"s3://{bucket}/evaluation-output", {"Get": "Execution.PipelineExecutionId"}]
 
     def join(parts):
         return {"Std:Join": {"On": "/", "Values": parts}}
+
+    model_parts = [f"s3://{bucket}/training-output", {"Get": "Execution.PipelineExecutionId"}]
+    model_uri = join([*model_parts, "model.tar.gz"])
 
     def processing_input(name, uri):
         return {"InputName": name, "S3Input": {
             "S3Uri": uri, "LocalPath": f"/opt/ml/processing/{name}", "S3DataType": "S3Prefix",
             "S3InputMode": "File", "S3DataDistributionType": "FullyReplicated"}}
 
-    train = {"Name": "TrainModel", "Type": "Training", "Arguments": {
+    # Training runs as a Processing job. New AWS accounts have no quota for CPU training jobs,
+    # and this small model does not need a GPU. The container and train.py are unchanged.
+    train = {"Name": "TrainModel", "Type": "Processing", "Arguments": {
         "RoleArn": job_role,
-        "AlgorithmSpecification": {"TrainingImage": training_image, "TrainingInputMode": "File"},
-        "InputDataConfig": [{"ChannelName": "train", "DataSource": {"S3DataSource": {
-            "S3DataType": "S3Prefix", "S3Uri": data_uri, "S3DataDistributionType": "FullyReplicated"}}}],
-        "OutputDataConfig": {"S3OutputPath": f"s3://{bucket}/training-output"},
-        "ResourceConfig": {"InstanceType": training_type, "InstanceCount": 1, "VolumeSizeInGB": 10},
+        "AppSpecification": {
+            "ImageUri": training_image,
+            "ContainerEntrypoint": ["sh", "-c",
+                "python /opt/program/train.py && "
+                "tar -czf /opt/ml/processing/output/model.tar.gz -C /tmp/model ."]},
+        "Environment": {"MODEL_VERSION": version, "CORRUPT_LABELS": {"Get": "Parameters.CorruptLabels"},
+                        "DATA_PATH": "/opt/ml/processing/data/tickets.csv", "MODEL_DIR": "/tmp/model"},
+        "ProcessingInputs": [processing_input("data", data_uri)],
+        "ProcessingResources": {"ClusterConfig": {
+            "InstanceCount": 1, "InstanceType": training_type, "VolumeSizeInGB": 10}},
+        "ProcessingOutputConfig": {"Outputs": [{"OutputName": "model", "S3Output": {
+            "S3Uri": join(model_parts), "LocalPath": "/opt/ml/processing/output",
+            "S3UploadMode": "EndOfJob"}}]},
+        "NetworkConfig": {"EnableNetworkIsolation": True},
         "StoppingCondition": {"MaxRuntimeInSeconds": 900},
-        "Environment": {"MODEL_VERSION": version, "CORRUPT_LABELS": {"Get": "Parameters.CorruptLabels"}},
-        "EnableNetworkIsolation": True,
     }}
-    evaluate = {"Name": "EvaluateModel", "Type": "Processing",
+    evaluate = {"Name": "EvaluateModel", "Type": "Processing", "DependsOn": ["TrainModel"],
         "PropertyFiles": [{"PropertyFileName": "EvaluationReport", "OutputName": "evaluation",
                            "FilePath": "evaluation.json"}],
         "Arguments": {

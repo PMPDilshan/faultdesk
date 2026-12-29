@@ -6,7 +6,7 @@ Parameters:
     Default: faultdesk
   BedrockModelId:
     Type: String
-    Default: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    Default: apac.amazon.nova-lite-v1:0
   MinimumScore:
     Type: Number
     Default: 0.45
