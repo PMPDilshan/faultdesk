@@ -1,0 +1,37 @@
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - faultdesk-app
+Bedrock model: apac.amazon.nova-lite-v1:0
+------------------------------------------------------------------------------------
+|                                  DescribeStacks                                  |
++-------------+--------------------------------------------------------------------+
+|  OutputKey  |  TicketUrl                                                         |
+|  OutputValue|  https://pyi41b8po9.execute-api.ap-south-1.amazonaws.com/tickets   |
++-------------+--------------------------------------------------------------------+
+### Restored
+Tue Dec 29 05:30:14 PM UTC 2026
+REQUEST  {"message": "The internet has been down across our whole street since this morning and I cannot work."}
+HTTP 200
+{
+  "ticketId": "04f0a0cf-a1d0-484d-afb0-4fe2e5f6da3b",
+  "queue": "line_fault",
+  "classification": {
+    "category": "line_fault",
+    "score": 0.964312181676328,
+    "modelVersion": "v5.1-4b22a93"
+  },
+  "handover": {
+    "summary": "Customer reports widespread internet outage on their street since morning, affecting work.",
+    "customer_impact": "high",
+    "next_checks": [
+      "Check for reported faults in the local network area.",
+      "Verify if there are any ongoing maintenance activities in the area.",
+      "Assess the status of the local broadband infrastructure."
+    ]
+  },
+  "handoverStatus": "OK",
+  "maskedBeforeProcessing": [],
+  "needsHumanReview": false
+}
+

@@ -11,7 +11,7 @@ Coursework for CS5804 Advanced Deep Learning, MSc in Data Science and AI, Univer
 | Document | Purpose |
 |---|---|
 | [PROPOSAL.md](PROPOSAL.md) | Use case, users, data and failure scenario |
-| [Technical decision note](docs/technical-decision-note.pdf) | Decisions, release criteria, safety, rollback |
+| [Technical decision note](docs/technical-decision-note_268325X.pdf) | Decisions, release criteria, safety, rollback |
 | [Evidence](docs/evidence/README.md) | Results for each rubric item |
 | [Demo script](docs/demo-script.md) | Recording plan |
 | [Model selection](docs/evidence/model-selection.md) | How the model was chosen |

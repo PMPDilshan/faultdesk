@@ -1,0 +1,35 @@
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - faultdesk-app
+Bedrock model: demo.model-does-not-exist-v1:0
+------------------------------------------------------------------------------------
+|                                  DescribeStacks                                  |
++-------------+--------------------------------------------------------------------+
+|  OutputKey  |  TicketUrl                                                         |
+|  OutputValue|  https://pyi41b8po9.execute-api.ap-south-1.amazonaws.com/tickets   |
++-------------+--------------------------------------------------------------------+
+### Bedrock failure (nonexistent model ID)
+Tue Dec 29 05:29:29 PM UTC 2026
+REQUEST  {"message": "The internet has been down across our whole street since this morning and I cannot work."}
+HTTP 200
+{
+  "ticketId": "138a1087-14e1-4469-859b-58fdbf2a5bbe",
+  "queue": "line_fault",
+  "classification": {
+    "category": "line_fault",
+    "score": 0.964312181676328,
+    "modelVersion": "v5.1-4b22a93"
+  },
+  "handover": {
+    "summary": "Automatic summary unavailable. Read the original ticket.",
+    "customer_impact": "unknown",
+    "next_checks": [
+      "Read the original ticket and contact the customer if needed."
+    ]
+  },
+  "handoverStatus": "UNAVAILABLE",
+  "maskedBeforeProcessing": [],
+  "needsHumanReview": true
+}
+

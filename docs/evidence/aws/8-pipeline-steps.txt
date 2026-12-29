@@ -1,0 +1,15 @@
+## 8ipbfosyqkf9
+TrainModel	Succeeded	None
+EvaluateModel	Succeeded	None
+CheckReleaseCriteria	Succeeded	None
+RegisterCandidate	Succeeded	None
+## v0edvwhnp40t
+TrainModel	Succeeded	None
+EvaluateModel	Succeeded	None
+CheckReleaseCriteria	Succeeded	None
+RejectCandidate	Failed	Candidate is below the release criteria and was not registered.
+## 1diw1hr5rxxz
+TrainModel	Succeeded	None
+EvaluateModel	Succeeded	None
+CheckReleaseCriteria	Succeeded	None
+RegisterCandidate	Succeeded	None

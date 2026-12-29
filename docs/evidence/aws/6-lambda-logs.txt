@@ -1,0 +1,8 @@
+{"message": "ml_unavailable", "ticketId": "ea066dbb-9a7b-40f3-8d64-1983f4840a57", "error": "ValidationError"}
+	{"message": "ticket_processed", "ticketId": "ea066dbb-9a7b-40f3-8d64-1983f4840a57", "queue": "manual_review", "handoverStatus": "OK", "masked": [], "modelVersion": null}
+	{"message": "ticket_processed", "ticketId": "52420ff1-8942-46e3-ad89-6768e5aadabf", "queue": "line_fault", "handoverStatus": "OK", "masked": [], "modelVersion": "v5.1-4b22a93"}
+	{"message": "ticket_processed", "ticketId": "8c3596f4-acf5-4113-abe5-895774176f62", "queue": "security", "handoverStatus": "OK", "masked": ["EMAIL", "NIC", "PHONE"], "modelVersion": "v5.1-4b22a93"}
+	{"message": "ticket_processed", "ticketId": "4c45fa6b-898f-418e-b828-a9ae735d093e", "queue": "security", "handoverStatus": "BLOCKED_INPUT", "masked": [], "modelVersion": "v5.1-4b22a93"}
+	{"message": "fm_unavailable", "ticketId": "138a1087-14e1-4469-859b-58fdbf2a5bbe", "error": "ValidationException", "code": "ValidationException"}
+	{"message": "ticket_processed", "ticketId": "138a1087-14e1-4469-859b-58fdbf2a5bbe", "queue": "line_fault", "handoverStatus": "UNAVAILABLE", "masked": [], "modelVersion": "v5.1-4b22a93"}
+

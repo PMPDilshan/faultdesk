@@ -1,0 +1,30 @@
+### Fabricated personal data
+Tue Dec 29 05:28:01 PM UTC 2026
+REQUEST  {"message": "I am Nimal Perera of 12 Lake Road, Kandy. Someone logged in to my account and changed my password. Call me on 077 123 4567 or nimal.perera@example.com. My NIC is 199012345678."}
+HTTP 200
+{
+  "ticketId": "8c3596f4-acf5-4113-abe5-895774176f62",
+  "queue": "security",
+  "classification": {
+    "category": "security",
+    "score": 0.9796228758455733,
+    "modelVersion": "v5.1-4b22a93"
+  },
+  "handover": {
+    "summary": "Unauthorized password change on {NAME}'s account at {ADDRESS}.",
+    "customer_impact": "high",
+    "next_checks": [
+      "Verify the account for any unauthorized access or changes.",
+      "Reset the account password and notify {NAME}.",
+      "Investigate the security breach and take necessary actions to prevent future incidents."
+    ]
+  },
+  "handoverStatus": "OK",
+  "maskedBeforeProcessing": [
+    "EMAIL",
+    "NIC",
+    "PHONE"
+  ],
+  "needsHumanReview": false
+}
+

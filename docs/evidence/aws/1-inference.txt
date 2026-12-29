@@ -1,0 +1,31 @@
+### Unsigned request
+Tue Dec 29 05:27:59 PM UTC 2026
+REQUEST  {"message": "The internet has been down across our whole street since this morning and I cannot work."}
+HTTP 403 {"message":"Forbidden"}
+
+### Normal ticket
+Tue Dec 29 05:27:59 PM UTC 2026
+REQUEST  {"message": "The internet has been down across our whole street since this morning and I cannot work."}
+HTTP 200
+{
+  "ticketId": "52420ff1-8942-46e3-ad89-6768e5aadabf",
+  "queue": "line_fault",
+  "classification": {
+    "category": "line_fault",
+    "score": 0.964312181676328,
+    "modelVersion": "v5.1-4b22a93"
+  },
+  "handover": {
+    "summary": "Customer reports widespread internet outage on their street since morning, affecting work.",
+    "customer_impact": "high",
+    "next_checks": [
+      "Check for reported faults in the local network area.",
+      "Verify if there are any ongoing maintenance activities in the area.",
+      "Assess the status of the local network equipment."
+    ]
+  },
+  "handoverStatus": "OK",
+  "maskedBeforeProcessing": [],
+  "needsHumanReview": false
+}
+
